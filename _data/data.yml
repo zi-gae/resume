@@ -1,7 +1,7 @@
 sidebar:
   position: right # position of the sidebar : left or right
   education: True # set to False if you want education in main section instead of in sidebar
-  avatar: avatar.jpg
+  # avatar: avatar.jpg
   name: 정건우
   tagline: Frontend Developer
 
@@ -272,6 +272,29 @@ experiences:
             - 공통 모듈 테스트 시 Lint + Jest 12분+ 소요로 CI 병목 (Actions workflow 로그 기준)
               - Barrel 파일 간 순환 참조로 모듈 해석 인스턴스 무한 생성 원인 파악
               - Barrel 파일 제거 + 직접 import로 전환, 빌드/테스트 시간 <b>12분 -> 5분</b> (CI 전후 비교)
+
+oss:
+  title: Open Source
+  contributions:
+    - title: "ts6to7 (제작): TypeScript 5/6에서 7(tsgo)로 마이그레이션하는 codemod"
+      link: https://github.com/zi-gae/ts6to7
+      tagline: >
+        TypeScript 7(tsgo) 정식 릴리스 다음 날 npm에 배포한 마이그레이션 자동화 도구.
+        npx ts6to7 한 줄로 TS7에서 제거된 tsconfig 옵션을 주석과 포맷을 보존하며 제자리 변환하고(jsonc-parser),
+        자동 변환이 불가능한 항목은 "수동 확인 필요" 체크리스트로 출력.
+        extends 상속 config의 strict를 건드리면 동작이 바뀌는 케이스를 찾아 "동작 보존" 원칙으로 설계 (테스트 47개).
+        실제 오픈소스 3곳(Etherpad(스타 1.8만), ether/ueberDB, open-spaced-repetition/ts-fsrs)에 도구로 생성한 마이그레이션 PR을 제출하며 실전 검증했고, ts-fsrs PR은 메인테이너 승인을 받아 머지됐습니다.
+        Etherpad에서는 TS7 컴파일러가 새로 보고하는 타입 추론 회귀 2건을 수정하고 백엔드 테스트 1,566개 통과를 확인.
+        이 과정에서 tsgo 7.0의 JS 컴파일러 API 부재로 테스트 하네스와 빌드 도구가 깨지는 생태계 이슈를 발견하고
+        패키지 단위 TS6 고정으로 우회하는 해법을 각 PR에 제시.
+    - title: "TanStack/virtual: Safari 크로스 브라우징 버그 수정 PR"
+      link: https://github.com/TanStack/virtual/pull/518
+      tagline: >
+        iOS 사용자 15%에 영향을 주던(Sentry 기준) 가상 스크롤 이슈를 라이브러리에 직접 PR을 제출해 해결.
+    - title: "myrealtrip-slack-notify: GitHub Actions Marketplace 배포"
+      link: https://github.com/marketplace/actions/myrealtrip-slack-notify
+      tagline: >
+        GitHub Actions 이벤트를 슬랙으로 알리는 커스텀 액션을 개발하고 Marketplace에 공개 배포.
 
 brandy:
   title: 브랜디 / 2019.12 - 2021.03
