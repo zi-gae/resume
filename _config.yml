@@ -34,3 +34,11 @@ compress_html: # - http://jch.penibelst.de/
 port: 4000
 host: 0.0.0.0
 safe: false
+
+# PDF 스크립트는 사이트에 포함하지 않는다
+exclude:
+  - scripts/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml

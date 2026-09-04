@@ -333,6 +333,65 @@ p {
         print-color-adjust: exact;
       }
     }
+    .oss-prs {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed $divider;
+      ul {
+        list-style: none;
+        margin: 6px 0 0;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        font-size: 13px;
+        margin-bottom: 5px;
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+      a {
+        color: darken($theme-color, 15%);
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+    .oss-prs-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $text-grey;
+    }
+    .oss-pr-state {
+      flex: none;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.9;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0 7px;
+      border-radius: 9px;
+      color: #fff;
+      background: $darker-grey;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      &.merged {
+        background: #8250df;
+      }
+      &.open {
+        background: #1a7f37;
+      }
+    }
+    .oss-pr-note {
+      font-size: 11px;
+      color: $text-grey;
+    }
     .oss-details {
       font-size: 14px;
       margin-top: 10px;

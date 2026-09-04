@@ -1,45 +1,300 @@
-@media print
-   {
-    @page {
-        size: A4;
+@media print {
+  @page {
+    size: A4;
+    /* 좌우 여백을 넓혀 줄 길이를 170mm(한글 약 45자)로 제한한다.
+       가독성의 핵심은 글자 크기보다 한 줄의 길이다. */
+    margin: 14mm 20mm;
+  }
+
+  body {
+    font-size: 10.5pt;
+    padding: 0;
+    background: #fff;
+  }
+
+  /* grid 컨테이너는 크롬에서 페이지 분할이 되지 않아 2쪽부터 잘린다.
+     인쇄 시에는 block + float 로 되돌린다. */
+  .wrapper {
+    display: block;
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .sidebar-wrapper {
+    position: static;
+    float: right;
+    width: 30%;
+    margin-left: 14px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    .container-block {
+      padding: 18px 20px;
     }
-    body {
-       font-size: 12pt;
+    .profile-container {
+      padding: 20px;
+    }
+  }
+
+  .main-wrapper {
+    display: block;
+    width: auto;
+    padding: 18px 0 0 0;
+
+    .section {
+      margin-bottom: 26px;
+    }
+    .section-title {
+      font-size: 15pt;
+      margin-bottom: 14px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .job-title,
+    .degree,
+    .cert-title {
+      font-size: 12.5pt;
+      line-height: 1.35;
+    }
+    .company,
+    .university {
+      font-size: 9pt;
+      margin-bottom: 8px;
+    }
+    .time {
+      float: right;
+      color: black !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    img.avatar {
-        filter: grayscale(1);
-        -webkit-filter: greyscale(1);
-    }
-   .main-wrapper .time {
-       float: right;
-        color: black !important;
-        -webkit-print-color-adjust: exact; 
-   }
-    .sidebar-wrapper {
-        position: static;
-        float: right;
-        width: 40%;
-        -webkit-print-color-adjust: exact; 
+    /* 프로젝트(역할) 사이 경계 — 없으면 전부 한 덩어리로 읽힌다 */
+    .experiences-section .item + .item {
+      border-top: 1px solid $divider;
+      padding-top: 16px;
+      margin-top: 4px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    .remove-container.container-block {
-       display: none;
+    /* 기술스택 / 주요 기여 / 트러블슈팅 라벨 */
+    .sub-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: darken($theme-color, 8%) !important;
+      margin-top: 13px;
+      margin-bottom: 3px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+
+  /* 사이드바는 float 이라 본문이 그 아래로 감겨 들어간다. 그러면 위쪽
+     항목들은 좁은 단인데 마지막 한두 줄만 페이지 폭 전체로 튀어나와
+     단 경계가 깨진다. 사이드바와 나란히 서는 두 섹션은 단 폭을 고정하고,
+     그 다음 섹션부터 float 아래에서 시작시킨다. */
+  .main-wrapper {
+    .summary-section,
+    .skills-section {
+      width: 66%;
     }
 
-    footer {
-       display: none;
+    .experiences-section,
+    .oss-section,
+    .projects-section,
+    .publications-section {
+      clear: right;
     }
+  }
 
-    .skillset .level-bar-inner {
-       background-color: black !important;
-       -webkit-print-color-adjust: exact; 
+  /* 본문 리스트: 행간과 항목 간격을 벌려 덩어리로 뭉치지 않게 */
+  .sub-details,
+  .details {
+    font-size: 10pt;
+    margin-bottom: 0;
+    ul {
+      margin: 0;
+      padding-left: 17px;
     }
+    ul ul {
+      margin: 4px 0 6px;
+      padding-left: 16px;
+    }
+    li {
+      margin: 0 0 5px;
+      line-height: 1.62;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    p {
+      line-height: 1.62;
+      margin-bottom: 6px;
+    }
+  }
 
-   .fa-inverse,
-   .fa-inverse:after,
-   .fa-inverse:before {
-     color: #ffffff !important;
-   }
+  /* ── Bootstrap 인쇄 스타일 무력화 ──────────────────────────────
+     bootstrap.min.css 의 @media print 는 `*{color:#000!important;
+     background:0 0!important}` 로 모든 색을 지우고, 링크 뒤에 URL 을
+     그대로 붙인다. 필요한 부분만 되살린다. */
+  a[href]:after,
+  abbr[title]:after {
+    content: "" !important;
+  }
 
+  a,
+  a:visited {
+    text-decoration: none;
+  }
+
+  .sidebar-wrapper {
+    background: $theme-color !important;
+    color: #fff !important;
+    /* 태그를 나열하면 h4/h5 같은 걸 빠뜨려 그 줄만 검게 남는다.
+       사이드바 안은 전부 흰색으로 강제한다. */
+    *,
+    *:before,
+    *:after {
+      color: #fff !important;
+    }
+    /* 보조 정보는 살짝 눌러 위계 유지 */
+    .education-container .meta,
+    .education-container .time,
+    .languages-container .lang-desc {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+    .profile-container {
+      background: rgba(0, 0, 0, 0.15) !important;
+    }
+  }
+
+  .main-wrapper {
+    .section-title {
+      color: darken($theme-color, 15%) !important;
+    }
+    .section-title .fa-circle {
+      color: darken($theme-color, 15%) !important;
+    }
+    .job-title {
+      color: $theme-color !important;
+    }
+  }
+
+  .fa-inverse,
+  .fa-inverse:after,
+  .fa-inverse:before {
+    color: #ffffff !important;
+  }
+
+  /* Open Source 배지 / 태그 색 복원 */
+  .oss-item {
+    border-left-color: rgba($theme-color, 0.35) !important;
+  }
+  .oss-title a {
+    color: darken($theme-color, 15%) !important;
+  }
+  .oss-role {
+    background: $theme-color !important;
+    color: #fff !important;
+  }
+  .oss-stack li {
+    background: #f1f1f1 !important;
+    border: 1px solid $divider !important;
+    color: #333 !important;
+  }
+  .oss-prs a {
+    color: darken($theme-color, 15%) !important;
+  }
+  .oss-pr-state {
+    color: #fff !important;
+    &.merged {
+      background: #8250df !important;
+    }
+    &.open {
+      background: #1a7f37 !important;
+    }
+  }
+
+  /* Introduce / Skills 는 항목당 h3 라 인쇄 시 간격이 과하다 */
+  .summary-section,
+  .skills-section {
+    .skillset .item {
+      margin-bottom: 0;
+    }
+    .level-title {
+      position: relative;
+      font-size: 10.5pt;
+      font-weight: 400;
+      line-height: 1.45;
+      margin: 0 0 2px;
+      padding-left: 12px;
+      &:before {
+        content: "•";
+        position: absolute;
+        left: 1px;
+        color: $theme-color !important;
+      }
+    }
+  }
+
+  img.avatar {
+    filter: grayscale(1);
+    -webkit-filter: greyscale(1);
+  }
+
+  /* 페이지 넘김 다듬기 */
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .upper-row,
+  .second-upper-row,
+  .oss-head,
+  .oss-prs,
+  .skillset .item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .oss-item,
+  .education-container .item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 제목만 남고 내용이 다음 장으로 넘어가는 것 방지 */
+  .meta,
+  .sub-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .remove-container.container-block {
+    display: none;
+  }
+
+  footer,
+  .footer {
+    display: none;
+  }
+
+  .skillset .level-bar-inner {
+    background-color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .fa-inverse,
+  .fa-inverse:after,
+  .fa-inverse:before {
+    color: #ffffff !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
 }

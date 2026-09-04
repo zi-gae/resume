@@ -29,7 +29,7 @@ career-profile:
     - name: 현대·기아·제네시스 통합 딜러 포탈 프론트엔드 리딩 (3개 브랜드 48개국)
     - name: 6개 프로덕트 팀이 쓰는 디자인 시스템, 8개 프로젝트가 쓰는 공통 모듈 모노레포 구축
     - name: 재현되지 않는 프로덕션 장애를 계측과 소거법으로 규명하는 데 강점
-    - name: TanStack/virtual 버그 수정 PR, TypeScript 7 마이그레이션 codemod(ts6to7) 제작
+    - name: TanStack/virtual 버그 수정 PR, TypeScript 7 마이그레이션 codemod ts6to7 제작
 
 education:
   title: Education
@@ -51,7 +51,7 @@ skills:
 ignite:
   title: 이그나이트 / 2024.03 - Present
   info:
-    - role: 현대, 기아, 제네시스 통합딜러포탈(FO/BO)
+    - role: 현대, 기아, 제네시스 통합 딜러 포탈 FO/BO
       projects:
         - subTitle: 기술스택
           details: React 18, TypeScript, React Query, Turborepo, Datadog, i18n
@@ -62,14 +62,13 @@ ignite:
             - 프로젝트 리딩: 코드 리뷰, 기술 방향 설정, 스프린트 태스크 분배 및 일정 관리
             - Turborepo 기반 모노레포 구조 설계: 3개 브랜드 포탈이 공통 컴포넌트/훅/유틸을 공유하는 구조 구축
             - 디자인 토큰 시스템 구축: Figma 토큰을 CSS 변수로 자동 변환하는 파이프라인 구축, 3개 브랜드 간 UI 일관성 확보
-            - 다단계 폼 Wizard의 상태 관리와 유효성 검증을 비제어 컴포넌트 기반(React Hook Form + Zod)으로 통합
             - i18n 운영 자동화: 번역 키 누락 감지 CI 구축, 새 키 추가 시 번역 시트 자동 업데이트로 배포 후 번역 누락 0건 유지
-            - 글로벌 서비스에서 국가별 데이터 보호 규정(GDPR/CCPA) 대응: 국가별 데이터 처리 정책을 프론트엔드 미들웨어로 구현
+            - GDPR·CCPA 등 국가별 데이터 보호 규정에 맞춰 데이터 처리 정책을 프론트엔드 미들웨어로 구현
         - subTitle: 성능 최적화
           details: |
             - CloudFront 캐시 전략 수립으로 정적 자원 응답 시간 210ms → 85ms로 개선
             - Home 페이지 초기 API 호출 지연 개선
-              - Guard chain 순차 구조(useEffect 기반)로 ConsentGuard 완료까지 API 호출 지연 2.5~3s 발생
+              - useEffect로 이어진 Guard chain 순차 구조 탓에 ConsentGuard 완료까지 API 호출 지연 2.5~3s 발생
               - HomePrefetcher를 ConsentGuard의 sibling으로 배치, AuthGuard 통과 직후 Guard 검사와 병렬로 prefetchQuery 시작
               - Playwright로 3G/일반 네트워크 환경 Before/After API 타이밍 검증
                 - 3G: ConsentGuard 이후 API 호출까지 1873ms → 1207ms
@@ -83,7 +82,7 @@ ignite:
               - 갱신 중 들어온 요청을 큐잉해 최대 50건까지 유실 없이 재시도, Datadog으로 인증 실패율 모니터링
               - Mutex 패턴으로 중복 토큰 갱신 요청 방지
 
-    - role: SaaS형 Admin CMS(현대,기아,제네시스 원앱 어드민)
+    - role: SaaS형 Admin CMS - 현대·기아·제네시스 원앱 어드민
       projects:
         - subTitle: 기술스택
           details: Next.js 13, TypeScript, React Query, Turborepo, Datadog, i18n
@@ -95,7 +94,7 @@ ignite:
             - SSR + 클라이언트 하이드레이션 최적화로 초기 로딩 2.1s → 1.2s
             - PDF 뷰어 컴포넌트 구현
               - 가상 스크롤링으로 대용량 문서(500p+) 렌더링 지원: 전체 페이지를 DOM에 유지하던 구조를 화면에 보이는 페이지만 렌더링하도록 변경, 문서 길이와 무관하게 DOM 노드 수 유지
-            - 역할 기반 접근 제어(RBAC) UI 구현으로 3개 브랜드 × 48개국 권한 매트릭스 관리
+            - 역할 기반 접근 제어 UI를 구현해 3개 브랜드 × 48개국 권한 매트릭스 관리
         - subTitle: DevOps 및 배포 파이프라인
           details: |
             - GitLab CI/CD 파이프라인 구축: 태그 기반 자동 빌드/배포로 배포 사이클 2주 → 3일 단축
@@ -111,9 +110,9 @@ ignite:
             - AI가 손댈 수 있는 범위를 프롬프트가 아니라 파이프라인 제약으로 고정
               - 티켓에 명시된 파일 외 접근 금지, 스타일 변경 및 무관한 리팩토링 금지를 허용 목록으로 강제
               - 생성 결과는 항상 MR로만 반영, 사람 리뷰 없이 머지되지 않는 구조
-            - 역할 분리 Agent 3종 설계: frontend-implementer(구현), reviewer(검증), refactor-agent(개선)
+            - 역할을 분리한 Agent 3종 설계: 구현을 맡는 frontend-implementer, 검증을 맡는 reviewer, 개선을 맡는 refactor-agent
               - 책임 경계를 명문화해 한 에이전트가 다른 에이전트의 산출물을 임의로 덮어쓰지 않도록 분리
-            - 팀 코드 패턴(컴포넌트 구조, 데이터 페칭, 폼 검증)과 협업 규칙(리뷰 체크리스트, MR 작성)을 커스텀 스킬 7종으로 문서화해 AI 산출물의 편차를 축소
+            - 컴포넌트 구조·데이터 페칭·폼 검증 같은 팀 코드 패턴과 리뷰 체크리스트·MR 작성 같은 협업 규칙을 커스텀 스킬 7종으로 문서화해 AI 산출물의 편차를 축소
         - subTitle: 파이프라인 구현
           details: |
             - 매일 07:00 KST 스케줄로 SonarQube CRITICAL/BLOCKER 이슈 수집 (500건씩 페이지네이션, 최대 10,000건)
@@ -124,18 +123,19 @@ ignite:
         - subTitle: 개선 과정
           details: |
             - 단일 잡에서 전체 이슈를 순차 처리해 GitLab 15분 타임아웃 초과
-              - 티켓(파일 그룹) 단위로 잡을 분리하고 병렬 실행, 일부 잡이 실패해도 나머지는 완주하도록 격리
+              - 티켓 단위로 잡을 분리하고 병렬 실행, 일부 잡이 실패해도 나머지는 완주하도록 격리
             - 느슨한 프롬프트로 AI가 티켓과 무관한 코드까지 수정
               - 허용 파일 목록과 금지 항목을 구체화해 수정 범위를 티켓 단위로 고정
         - subTitle: 성과
           details: |
-            - SonarQube 이슈 한 건 처리가 수동 6SP에서 코드리뷰 0.5SP로 축소, FO/BO 병렬 처리로 하루 처리량 10배
+            - 생성된 MR은 예외 없이 사람 리뷰를 거쳐 머지, 반복 이슈 대응이 개별 구현에서 리뷰 검토로 축소
+            - FO/BO를 티켓 단위 병렬 잡으로 처리해 단일 잡 순차 처리로는 불가능하던 일괄 처리량 확보
             - 팀 코드 패턴이 스킬로 고정되면서 리뷰에서 같은 지적이 반복되는 빈도 감소, 신규 팀원 온보딩 시간 단축
 
     - role: 기아 인증 중고차
       projects:
         - subTitle: 기술스택
-          details: Next.js 13, TypeScript, React Query, Turborepo, Node.js(Express), Datadog RUM, Docker
+          details: Next.js 13, TypeScript, React Query, Turborepo, Node.js, Express, Datadog RUM, Pinpoint, Hubble, Docker
         - subTitle: 프로젝트소개
           details: 기아 공식 인증 중고차 검색 및 구매 플랫폼
         - subTitle: 주요 성과
@@ -143,16 +143,19 @@ ignite:
             - SSR + JSON-LD 기반 SEO 최적화로 검색 노출 순위 개선
             - WCAG 2.1 AA 준수, 접근성 점수 67 → 91
             - 지연 로딩 + next/image 최적화로 LCP 2.4s → 1.1s, CLS 0.25 → 0.05
-        - subTitle: 트러블슈팅 - 재현 불가 프로덕션 흰 화면 근본원인 분석(RCA)
+        - subTitle: 트러블슈팅 - 재현 불가 프로덕션 흰 화면 근본 원인 분석
           details: |
             - <b>증상</b>: 일부 유저만 차량 목록(/products)에서 완전 흰 화면. <b>&lt;title&gt;</b>만 뜨고 본문 없음. 새로고침/하드리로드로는 복구되지 않고 <b>브라우저 캐시 강제 삭제로만 복구</b> (전체 세션 1% 미만, 개발 환경 재현율 0%, 명시적 JS 예외 없음)
-            - <b>조사</b>: 가장 바깥 캐시 계층인 document(HTML)부터 가정하고, 관측과 모순되는 가설을 소거하는 방식(proof by elimination)으로 범위를 좁힘
-              - Datadog RUM에서 <b>SyntaxError: Unexpected end of input</b>(응답 전송 잘림) 지문을 확보하면서, "JS 실행 에러"가 아니라 <b>바이트가 깨진 채 캐시된 청크</b>로 수사 방향 전환
-              - 정적 청크는 <b>Cache-Control: immutable</b>(재검증 없음) + SRI 부재(바이트 무결성 미검증)라, 한 번 깨진 캐시본이 브라우저에 <b>영구 고착</b>됨을 확인
+            - <b>조사</b>: 가장 바깥 캐시 계층인 HTML 문서부터 의심하고, 관측과 모순되는 가설을 하나씩 소거하며 범위를 좁힘
+              - Datadog RUM에서 응답이 전송 도중 잘렸을 때 나타나는 <b>SyntaxError: Unexpected end of input</b> 지문을 확보하면서, "JS 실행 에러"가 아니라 <b>바이트가 깨진 채 캐시된 청크</b>로 수사 방향 전환
+              - 정적 청크에는 <b>Cache-Control: immutable</b>이 걸려 재검증이 일어나지 않고 SRI도 없어 바이트 무결성을 검증하지 않음. 한 번 깨진 캐시본이 브라우저에 <b>영구 고착</b>됨을 확인
               - 첫 렌더에 청크 21개를 요구하는 /products만 실패하고 청크 2개인 /news는 정상. 하나만 깨져도 부팅이 멈추니 실패 확률이 10배
-            - <b>근본 원인</b>: 차량 상세 <b>360도 뷰</b> 이미지를 중계하는 Node(Express) 프록시의 <b>소켓 누수</b>
+              - 클라이언트 지문만으로는 바이트가 깨지는 지점을 특정할 수 없어 서버 관측을 붙임. <b>핀포인트</b>에서 360도 뷰 이미지 중계 구간의 힙이 단조 증가하고 GC 이후에도 회수되지 않는 <b>메모리 누수 패턴</b> 확인
+              - <b>허블</b>에서 같은 인스턴스의 커넥션이 정리되지 않고 누적되는 것을 확인. 힙 증가 곡선과 시점이 일치해 <b>소켓 누수 → 메모리 누수</b>로 이어지는 경로 확정
+              - 클라이언트에서 응답 잘림이 몰린 시간대와 서버 메모리 압박 구간이 겹치는 것을 확인해 인과 방향 확정
+            - <b>근본 원인</b>: 차량 상세 <b>360도 뷰</b> 이미지를 중계하는 Express 프록시 서버의 <b>소켓 누수</b>
               - upstream 연결이 HTTP/1.0으로 맺어져 keep-alive/chunked 없이 "연결 종료 = 응답 종료"로만 동작. 소켓이 회수되지 않고 누적되며, 잘린 응답과 정상 종료를 클라이언트가 구분할 수 없음
-              - 타임아웃이 <b>개별 요청(request)에만</b> 걸려 있고 서버 인스턴스 레벨(<b>server.setTimeout</b>)에는 없어, 요청 없이 매달린 소켓은 어떤 타임아웃에도 걸리지 않음
+              - 타임아웃이 <b>개별 요청에만</b> 걸려 있고 서버 인스턴스에는 <b>server.setTimeout</b>이 없어, 요청 없이 매달린 소켓은 어떤 타임아웃에도 걸리지 않음
               - 360도 뷰는 한 화면에서 프레임 수십 장을 연속 요청하면서 소켓과 힙이 단조 증가 → 메모리 압박 구간에서 응답이 중간에 잘리고, 그 <b>잘린 바이트가 immutable 청크로 캐시되어 흰 화면이 고착</b>
             - <b>재현</b>: 운영계 재현이 불가능해 Docker 메모리 제한 컨테이너에 360도 뷰 트래픽을 재생, RSS와 소켓 수 증가부터 응답 잘림, 흰 화면까지 격리 환경에서 재현해 인과 확정
             - <b>해결</b>
@@ -160,7 +163,7 @@ ignite:
               - 요청 단위 timeout에 더해 <b>인스턴스 레벨 setTimeout/headersTimeout</b> 적용으로 유휴 소켓 강제 회수
               - <b>이미 캐시가 깨진 유저 코드로 자가복구</b>: no-store로 항상 새로 내려가는 HTML에 부팅 워치독 인라인 스크립트 + 리페어 Service Worker를 심어, 일정 시간 내 앱이 부팅되지 않으면 <b>원인과 무관하게</b> 캐시를 비우고 1회 재로드
               - 재발 방지: 정적 자산 SRI 도입, /products SSR 실체화, Error Boundary 실질화
-            - <b>성과</b>: 흰 화면 관련 RUM 에러 세션 및 "캐시 지워주세요" CS 인입 소멸. 원인 규명 전에도 피해 유저가 자동 복구되는 구조 확보. 이 과정을 <b>증상 기반·원인 불문 복구(k8s liveness probe와 동일 원리)</b> 패턴으로 정리해 팀 대응 표준으로 정착
+            - <b>성과</b>: 흰 화면 관련 RUM 에러 세션 및 "캐시 지워주세요" CS 인입 소멸. 원인 규명 전에도 피해 유저가 자동 복구되는 구조 확보. 이 과정을 k8s liveness probe와 같은 원리의 <b>증상 기반·원인 불문 복구</b> 패턴으로 정리해 팀 대응 표준으로 정착
 
 experiences:
   title: 마이리얼트립 / 2021.03 - 2024.03
@@ -168,37 +171,26 @@ experiences:
     - role: Staynet
       company: 2023.07 - 2023.10
       projects:
-        - subTitle: 기술스택
-          details: React 18, TypeScript, Redux, React Query, AntDesign, Webpack, Jenkins
         - subTitle: 프로젝트 소개
-          details: 연동사 의존 서비스를 자체 플랫폼으로 전환. 20단계 이상의 체이닝 폼과 캘린더 UI 담당
+          details: 연동사 의존 서비스를 자체 플랫폼으로 전환. 20단계 이상의 체이닝 폼과 캘린더 UI 담당 (React 18, TypeScript, Redux, React Query, Webpack)
         - subTitle: 트러블슈팅
           details: |
-            - table 기반 캘린더에서 input 삽입 시 전체 리렌더링 발생 (800ms+)
-              - div 기반 가상화 + row 단위 격리 렌더링으로 변경 영향 범위를 단일 행으로 제한, 120ms로 개선
-            - 30개+ 필드 폼에서 입력마다 폼 전체가 리렌더링
-              - ContextAPI + Ref 기반 uncontrolled 패턴으로 전환해 해당 필드로 한정
+            - table 기반 캘린더에서 input 삽입 시 전체 리렌더링 발생(800ms+) → div 기반 가상화 + row 단위 격리 렌더링으로 변경 영향 범위를 단일 행으로 제한, 120ms
+            - 30개+ 필드 폼에서 입력마다 폼 전체가 리렌더링 → ContextAPI + Ref 기반 uncontrolled 패턴으로 해당 필드만 갱신
             - Webpack HMR 메모리 누수(30분 내 힙 2GB+)를 힙 스냅샷으로 추적, hash 옵션에 의한 번들 누적 확인 후 제거
         - subTitle: 성과
-          details: 연동사 월 구독 비용 약 300만 원 절감, 상품 품질 개선으로 <b>전환율(CVR) 5% 상승</b> (내부 A/B 테스트 기준)
+          details: 연동사 월 구독 비용 약 300만 원 절감, 상품 품질 개선으로 <b>전환율 5% 상승</b> (내부 A/B 테스트 기준)
 
     - role: 통합숙소
       company: 2022.11 - 2023.05
       projects:
-        - subTitle: 기술스택
-          details: Next.js 13, TypeScript, React Query, Turborepo, SWC, Sentry, Jenkins, Docker, AWS ECR/ECS/EC2, Lighthouse, Github Actions
         - subTitle: 프로젝트 소개
-          details: 마이리얼트립 숙소/투어/렌터카 상품 통합 플랫폼. MSA 기반 서브도메인 구조의 프론트엔드 메인테이너
+          details: 숙소/투어/렌터카 상품 통합 플랫폼. MSA 기반 서브도메인 구조의 프론트엔드 메인테이너 (Next.js 13, TypeScript, React Query, Turborepo, SWC, Sentry, AWS ECS/ECR)
         - subTitle: 주요 기여
           details: |
-            - MSA 기반 서브도메인 프론트엔드 모듈 구현 및 의존성 정의
-            - React Query 캐싱 전략: 자주 바뀌지 않는 목록·필터 데이터와 실시간성이 필요한 데이터의 staleTime을 분리해, 상세 진입 후 목록 복귀 시 발생하던 재조회 제거
-            - 쿼리스트링 <-> UI 상태 양방향 싱크 구현 (deep-link 지원)
-            - PR 시 Lighthouse CI 기반 성능 회귀 방지 파이프라인 구축
-        - subTitle: 트러블슈팅
-          details: |
-            - 로컬스토리지 기반 상태 훅이 탭 간 동기화되지 않아 결제 플로우 이탈 발생
-              - StorageEvent + 커스텀 이벤트 기반 크로스 탭 동기화 훅으로 해결
+            - MSA 기반 서브도메인 프론트엔드 모듈 구현 및 의존성 정의, PR 시 Lighthouse CI 기반 성능 회귀 방지 파이프라인 구축
+            - React Query 캐싱 전략: 목록·필터 데이터와 실시간성이 필요한 데이터의 staleTime을 분리해 상세 진입 후 목록 복귀 시 발생하던 재조회 제거
+            - 로컬스토리지 기반 상태 훅이 탭 간 동기화되지 않아 결제 플로우 이탈 발생 → StorageEvent + 커스텀 이벤트 기반 크로스 탭 동기화 훅으로 해결
             - @tanstack/react-virtual의 Safari 크로스 브라우징 이슈로 iOS 유저 15% 영향, 앱 레벨 우회 대신 라이브러리에 직접 PR 제출해 해결 ([TanStack/virtual#518](https://github.com/TanStack/virtual/pull/518))
         - subTitle: 성과
           details: 숙소 상품 <b>GMV 월 7000만 원 증가</b>, 예약 전환율 3.2% 개선 (내부 BI 및 GA 퍼널 분석)
@@ -206,10 +198,8 @@ experiences:
     - role: 마이리얼트립 디자인시스템
       company: 2022.08 - 2023.11
       projects:
-        - subTitle: 기술스택
-          details: React, TypeScript, Emotion, framer-motion, Storybook, yarn berry
         - subTitle: 프로젝트 소개
-          details: 리브랜딩에 맞춘 디자인 시스템 구축, 6개 프로덕트 팀에 컴포넌트 제공. 신입 개발자 페어 프로그래밍 및 QA 프로세스 정립
+          details: 리브랜딩에 맞춘 디자인 시스템 구축, 6개 프로덕트 팀에 컴포넌트 제공. 신입 개발자 페어 프로그래밍 및 QA 프로세스 정립 (React, TypeScript, Emotion, Storybook)
         - subTitle: 주요 기여
           details: |
             - Compound Component 패턴 기반 컴포넌트, 웹뷰 네이티브 브릿지 컴포넌트(바텀시트, iOS DatePicker) 구현
@@ -223,21 +213,16 @@ experiences:
           details: 관리자 부재 상태의 숙소/렌터카 도메인 인수, 레거시 정리 및 코드 현대화 (TypeScript, React 17-18, React Query, Redux)
         - subTitle: 주요 기여
           details: |
-            - Redux -> React Query 마이그레이션: API 1건당 작성하던 action/reducer/selector와 로딩·에러 상태 관리를 useQuery 훅 하나로 대체
+            - Redux → React Query 마이그레이션: API 1건당 작성하던 action/reducer/selector와 로딩·에러 상태 관리를 useQuery 훅 하나로 대체
             - useEffect 남용으로 인한 무한 루프를 hooks 기반 단방향 데이터 플로우로 재구성, Suspense + ErrorBoundary 기반 에러 핸들링 구조 도입
-            - LocalStorage 스키마 변경 시 발생하던 기존 데이터 충돌을 버전 관리 가능한 어댑터로 하위 호환 보장
 
     - role: TF / Frontend libs, DX Script
       company: 2021.12 - 2022.10
       projects:
         - subTitle: 프로젝트 소개 및 기여
           details: |
-            - <b>Frontend libs</b>: FE 공통 모듈 모노레포 구축, 8개 프로젝트에서 공유 모듈 활용
-            - 온보딩 자동화 스크립트(셋업 2시간 -> 15분), GitHub Actions 슬랙 알림 커스텀 액션(Marketplace 배포) 등 DX 도구 제작
-        - subTitle: 트러블슈팅
-          details: |
-            - 공통 모듈 테스트 시 Lint + Jest 12분+ 소요로 CI 병목
-              - Barrel 파일 간 순환 참조로 모듈 해석 인스턴스가 무한 생성되는 원인 파악, 직접 import로 전환해 <b>12분 -> 5분</b>
+            - FE 공통 모듈 모노레포 구축, 8개 프로젝트에서 공유 모듈 활용. 온보딩 자동화 스크립트, GitHub Actions 슬랙 알림 커스텀 액션을 제작해 Marketplace에 배포
+            - 공통 모듈 테스트 시 Lint + Jest 12분+ 소요로 CI 병목 → Barrel 파일 간 순환 참조로 모듈 해석 인스턴스가 무한 생성되는 원인 파악, 직접 import로 전환해 <b>12분 → 5분</b>
 
 oss:
   title: Open Source
@@ -246,7 +231,7 @@ oss:
       role: 제작
       link: https://github.com/zi-gae/ts6to7
       linkLabel: github.com/zi-gae/ts6to7
-      tagline: TypeScript 5/6 → 7(tsgo) 마이그레이션 codemod. TS7 정식 릴리스 다음 날 npm에 배포.
+      tagline: TypeScript 5/6에서 tsgo 기반 TypeScript 7로 옮기는 마이그레이션 codemod. TS7 정식 릴리스 다음 날 npm에 배포.
       stack:
         - TypeScript
         - jsonc-parser
@@ -288,8 +273,4 @@ brandy:
     - role: 커머스 플랫폼 프론트엔드 전환
       projects:
         - subTitle: 프로젝트 소개
-          details: PHP/jQuery 기반 레거시 커머스 플랫폼을 React/Next.js로 전환하는 프로젝트에 참여 (Next.js 11, TypeScript, Redux, Docker, AWS ECS/ECR/Fargate)
-        - subTitle: 기여 내용
-          details: |
-            - PG 결제 모듈 연동 및 결제 플로우 구현, 아토믹 디자인 패턴 기반 컴포넌트 설계 참여
-            - Redux 상태 정규화 및 redux-persist 타입 이슈 오픈소스 기여로 해결
+          details: PHP/jQuery 기반 레거시 커머스 플랫폼을 React/Next.js로 전환하는 프로젝트에 참여. PG 결제 모듈 연동 담당 (Next.js 11, TypeScript, Redux, Docker, AWS ECS/ECR/Fargate)

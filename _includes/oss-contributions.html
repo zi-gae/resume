@@ -55,6 +55,22 @@
     <!--//details-->
     {% endif %}
 
+    {% if contribution.prs %}
+    <div class="oss-prs">
+      <span class="oss-prs-label">적용 PR</span>
+      <ul>
+        {% for pr in contribution.prs %}
+        <li>
+          <a href="{{ pr.link }}" target="_blank" rel="noopener">{{ pr.label }}</a>
+          <span class="oss-pr-state {{ pr.state }}">{{ pr.state }}</span>
+          {% if pr.note %}<span class="oss-pr-note">{{ pr.note }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <!--//prs-->
+    {% endif %}
+
   </div>
   <!--//item-->
   {% endfor %}
