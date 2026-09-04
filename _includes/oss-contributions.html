@@ -4,7 +4,7 @@
   <h2 class="section-title">
     <span class="fa-stack fa-xs">
       <i class="fas fa-circle fa-stack-2x"></i>
-      <i class="fas fa-box-open fa-stack-1x fa-inverse"></i>
+      <i class="fas fa-code-branch fa-stack-1x fa-inverse"></i>
     </span>
     {{ oss.title }}
   </h2>
@@ -17,18 +17,42 @@
   {% endif %}
 
   {% for contribution in oss.contributions %}
-  <div class="item">
+  <div class="item oss-item">
 
-    <span class="project-title">
-      {% if contribution.link %}
-      <a href="{{ contribution.link }}" target="_blank">{{ contribution.title }}</a>
-      {% else %}
-      {{ contribution.title }}
+    <div class="oss-head">
+      <h3 class="oss-title">
+        {% if contribution.link %}
+        <a href="{{ contribution.link }}" target="_blank" rel="noopener">{{ contribution.title }}</a>
+        {% else %}
+        {{ contribution.title }}
+        {% endif %}
+      </h3>
+      {% if contribution.role %}
+      <span class="oss-role">{{ contribution.role }}</span>
       {% endif %}
-    </span>
+      {% if contribution.link %}
+      <a class="oss-link" href="{{ contribution.link }}" target="_blank" rel="noopener">
+        <i class="fab fa-github"></i>{{ contribution.linkLabel | default: contribution.link }}
+      </a>
+      {% endif %}
+    </div>
+    <!--//oss-head-->
 
     {% if contribution.tagline %}
-    - <span class="project-tagline">{{ contribution.tagline }}</span>
+    <p class="oss-tagline">{{ contribution.tagline }}</p>
+    {% endif %}
+
+    {% if contribution.stack %}
+    <ul class="oss-stack">
+      {% for tag in contribution.stack %}
+      <li>{{ tag }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if contribution.details %}
+    <div class="oss-details">{{ contribution.details | markdownify }}</div>
+    <!--//details-->
     {% endif %}
 
   </div>
