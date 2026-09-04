@@ -167,21 +167,21 @@ ignite:
             - 지연 로딩 + next/image 최적화로 LCP 2.4s -> 1.1s, CLS 0.25 -> 0.05 (WebPageTest 측정)
         - subTitle: 트러블슈팅 - 재현 불가 프로덕션 흰 화면 근본원인 분석(RCA)
           details: |
-            - <b>증상</b>: 일부 유저만 차량 목록(/products)에서 완전 흰 화면. `<title>`만 뜨고 본문 없음. 새로고침/하드리로드로는 복구되지 않고 <b>브라우저 캐시 강제 삭제로만 복구</b> (전체 세션 1% 미만, 개발 환경 재현율 0%, 명시적 JS 예외 없음)
+            - <b>증상</b>: 일부 유저만 차량 목록(/products)에서 완전 흰 화면. <b>&lt;title&gt;</b>만 뜨고 본문 없음. 새로고침/하드리로드로는 복구되지 않고 <b>브라우저 캐시 강제 삭제로만 복구</b> (전체 세션 1% 미만, 개발 환경 재현율 0%, 명시적 JS 예외 없음)
             - <b>조사</b>: 가장 바깥 캐시 계층인 document(HTML)부터 가정하고, 관측과 모순되는 가설을 소거하는 방식(proof by elimination)으로 범위를 좁힘
-              - Datadog RUM에서 `SyntaxError: Unexpected end of input`(응답 전송 잘림) 지문 확보 -> "JS 실행 에러"가 아니라 <b>바이트가 깨진 채 캐시된 청크</b>로 수사 방향 전환
-              - 정적 청크는 `Cache-Control: immutable`(재검증 없음) + SRI 부재(바이트 무결성 미검증) -> 한 번 깨진 캐시본이 브라우저에 <b>영구 고착</b>됨을 확인
+              - Datadog RUM에서 <b>SyntaxError: Unexpected end of input</b>(응답 전송 잘림) 지문 확보 -> "JS 실행 에러"가 아니라 <b>바이트가 깨진 채 캐시된 청크</b>로 수사 방향 전환
+              - 정적 청크는 <b>Cache-Control: immutable</b>(재검증 없음) + SRI 부재(바이트 무결성 미검증) -> 한 번 깨진 캐시본이 브라우저에 <b>영구 고착</b>됨을 확인
               - 첫 렌더에 청크 21개를 요구하는 /products만 실패하고 청크 2개인 /news는 정상 -> 확률적 실패 가설과 정합
             - <b>근본 원인</b>: 차량 상세 <b>360도 뷰</b> 이미지를 중계하는 Node(Express) 프록시의 <b>소켓 누수</b>
               - upstream 연결이 HTTP/1.0으로 맺어져 keep-alive/chunked 없이 "연결 종료 = 응답 종료"로만 동작 -> 소켓이 회수되지 않고 누적되고, 잘린 응답과 정상 종료를 클라이언트가 구분할 수 없음
-              - 타임아웃이 <b>개별 요청(request)에만</b> 걸려 있고 서버 인스턴스 레벨(`server.setTimeout`)에는 없어, 요청 없이 매달린 소켓은 어떤 타임아웃에도 걸리지 않음
+              - 타임아웃이 <b>개별 요청(request)에만</b> 걸려 있고 서버 인스턴스 레벨(<b>server.setTimeout</b>)에는 없어, 요청 없이 매달린 소켓은 어떤 타임아웃에도 걸리지 않음
               - 360도 뷰는 한 화면에서 프레임 수십 장을 연속 요청 -> 소켓/힙이 단조 증가 -> 메모리 압박 구간에서 응답이 중간에 잘리고, 그 <b>잘린 바이트가 immutable 청크로 캐시되어 흰 화면이 고착</b>
             - <b>재현</b>: 운영계 재현이 불가능해 Docker 메모리 제한 컨테이너에 360도 뷰 트래픽을 재생, RSS/소켓 수 증가와 응답 잘림 -> 흰 화면까지 격리 환경에서 재현해 인과 확정
             - <b>해결</b>
               - upstream을 HTTP/1.1 keep-alive Agent로 전환(Content-Length/chunked로 잘림 검출 가능) -> 소켓 누수 및 응답 잘림 해소
               - 요청 단위 timeout에 더해 <b>인스턴스 레벨 setTimeout/headersTimeout</b> 적용으로 유휴 소켓 강제 회수
               - <b>이미 캐시가 깨진 유저 코드로 자가복구</b>: no-store로 항상 새로 내려가는 HTML에 부팅 워치독 인라인 스크립트 + 리페어 Service Worker를 심어, 일정 시간 내 앱이 부팅되지 않으면 <b>원인과 무관하게</b> 캐시를 비우고 1회 재로드
-              - 재발 방지: 정적 자산 SRI 도입, /products SSR 실체화, Error Boundary 실질화, 무중단 배포 전환
+              - 재발 방지: 정적 자산 SRI 도입, /products SSR 실체화, Error Boundary 실질화
             - <b>성과</b>: 흰 화면 관련 RUM 에러 세션 및 "캐시 지워주세요" CS 인입 소멸. 원인 규명 전에도 피해 유저가 자동 복구되는 구조 확보. 이 과정을 <b>증상 기반·원인 불문 복구(k8s liveness probe와 동일 원리)</b> 패턴으로 정리해 팀 대응 표준으로 정착
 
 experiences:
