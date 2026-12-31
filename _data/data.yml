@@ -25,10 +25,11 @@ sidebar:
 career-profile:
   title: Introduce
   toolset:
-    - name: 프론트엔드 개발자 (2019.12 ~ present)
+    - name: 프론트엔드 개발 7년, React·Next.js·TypeScript 기반 (2019.12 ~ present)
     - name: 현대·기아·제네시스 통합 딜러 포탈 프론트엔드 리딩 (3개 브랜드 48개국)
-    - name: 6개 프로덕트 팀이 쓰는 디자인 시스템, 8개 프로젝트가 쓰는 공통 모듈 모노레포 구축
     - name: 재현되지 않는 프로덕션 장애를 계측과 소거법으로 규명하는 데 강점
+    - name: 6개 프로덕트 팀이 쓰는 디자인 시스템, 8개 프로젝트가 쓰는 공통 모듈 모노레포 구축
+    - name: AI 코딩 도구로 정적 분석 이슈 자동 수정 파이프라인 운영, 사내 회의록 앱 Hermes 단독 개발
     - name: TanStack/virtual 버그 수정 PR, TypeScript 7 마이그레이션 codemod ts6to7 제작
 
 education:
@@ -52,6 +53,7 @@ ignite:
   title: 이그나이트 / 2024.03 - Present
   info:
     - role: 현대, 기아, 제네시스 통합 딜러 포탈 FO/BO
+      icon: globe
       projects:
         - subTitle: 기술스택
           details: React 18, TypeScript, React Query, Turborepo, Datadog, i18n
@@ -83,6 +85,7 @@ ignite:
               - Mutex 패턴으로 중복 토큰 갱신 요청 방지
 
     - role: SaaS형 Admin CMS - 현대·기아·제네시스 원앱 어드민
+      icon: sliders-h
       projects:
         - subTitle: 기술스택
           details: Next.js 13, TypeScript, React Query, Turborepo, Datadog, i18n
@@ -100,39 +103,35 @@ ignite:
             - GitLab CI/CD 파이프라인 구축: 태그 기반 자동 빌드/배포로 배포 사이클 2주 → 3일 단축
 
     - role: AI 코딩 에이전트 파이프라인 설계 및 운영 (팀 6명)
+      icon: robot
       projects:
-        - subTitle: 기술스택
-          details: Claude Code CLI, GitLab CI/CD, SonarQube API, JIRA API, Playwright MCP, GitLab MCP, Python, TypeScript
         - subTitle: 프로젝트소개
-          details: 정적 분석 이슈 자동 수정 파이프라인과 팀 공용 스킬/에이전트 체계 설계. AI에 위임할 범위와 사람이 판단할 범위의 경계를 명문화하는 데 중점
-        - subTitle: 위임 범위 통제 설계
+          details: SonarQube 정적 분석 이슈를 AI가 수정해 MR로 올리는 파이프라인과 팀 공용 스킬·에이전트 체계. AI에 맡길 범위와 사람이 판단할 범위를 나누는 데 중점 (Claude Code CLI, GitLab CI/CD, SonarQube API, JIRA API)
+        - subTitle: 주요 기여
           details: |
-            - AI가 손댈 수 있는 범위를 프롬프트가 아니라 파이프라인 제약으로 고정
-              - 티켓에 명시된 파일 외 접근 금지, 스타일 변경 및 무관한 리팩토링 금지를 허용 목록으로 강제
-              - 생성 결과는 항상 MR로만 반영, 사람 리뷰 없이 머지되지 않는 구조
-            - 역할을 분리한 Agent 3종 설계: 구현을 맡는 frontend-implementer, 검증을 맡는 reviewer, 개선을 맡는 refactor-agent
-              - 책임 경계를 명문화해 한 에이전트가 다른 에이전트의 산출물을 임의로 덮어쓰지 않도록 분리
-            - 컴포넌트 구조·데이터 페칭·폼 검증 같은 팀 코드 패턴과 리뷰 체크리스트·MR 작성 같은 협업 규칙을 커스텀 스킬 7종으로 문서화해 AI 산출물의 편차를 축소
-        - subTitle: 파이프라인 구현
-          details: |
-            - 매일 07:00 KST 스케줄로 SonarQube CRITICAL/BLOCKER 이슈 수집 (500건씩 페이지네이션, 최대 10,000건)
-            - JIRA label에 SonarQube 이슈 key를 저장해 별도 DB 없이 중복 처리 방지
-            - Dynamic Child Pipeline으로 티켓 수에 맞춰 병렬 잡을 생성, FO/BO 동시 처리
-            - 최신 release/YYMMDD 브랜치를 자동 감지해 티켓별 독립 MR 생성 (cherry-pick 기반)
-            - Playwright MCP로 E2E 시나리오 자동화: ID/PWD 자동 입력과 OTP 수동 입력을 섞은 하이브리드 인증, 인증 상태 저장 후 재사용으로 반복 로그인 제거
-        - subTitle: 개선 과정
-          details: |
-            - 단일 잡에서 전체 이슈를 순차 처리해 GitLab 15분 타임아웃 초과
-              - 티켓 단위로 잡을 분리하고 병렬 실행, 일부 잡이 실패해도 나머지는 완주하도록 격리
-            - 느슨한 프롬프트로 AI가 티켓과 무관한 코드까지 수정
-              - 허용 파일 목록과 금지 항목을 구체화해 수정 범위를 티켓 단위로 고정
+            - 초기에는 느슨한 프롬프트 탓에 AI가 티켓과 무관한 코드까지 수정. 수정 범위를 프롬프트가 아닌 파이프라인 제약으로 고정해 티켓에 명시된 파일만 허용하고, 결과는 MR로만 반영해 사람 리뷰 없이는 머지 불가
+            - 매일 07:00 SonarQube CRITICAL/BLOCKER 이슈를 수집해 티켓별 독립 MR 생성. JIRA label에 이슈 key를 저장해 별도 DB 없이 중복 처리 방지
+            - 단일 잡 순차 처리로 GitLab 15분 타임아웃 초과. Dynamic Child Pipeline으로 티켓 단위 병렬 잡을 만들고, 일부가 실패해도 나머지는 완주하도록 격리
+            - 역할을 나눈 Agent 3종(구현, 검증, 개선)과 팀 코드 패턴·리뷰 규칙을 담은 커스텀 스킬 7종으로 AI 산출물의 편차 축소
         - subTitle: 성과
+          details: 생성된 MR은 예외 없이 사람 리뷰를 거쳐 머지, 반복 이슈 대응이 개별 구현에서 리뷰 검토로 축소
+
+    - role: 사내 FDE - 회의록 자동화 앱 Hermes (단독)
+      icon: microphone
+      projects:
+        - subTitle: 프로젝트소개
+          details: PM·기획 직군이 손으로 쓰던 회의록을 녹음 파일에서 자동 생성하는 사내용 Mac 앱과 iPhone 녹음 앱. 사내 FDE로 기획부터 배포까지 단독 진행, Swift 경험이 없어 구현은 Claude Code에 맡김 (SwiftUI, Python, mlx-whisper, pyannote, Claude Code)
+        - subTitle: 주요 기여
           details: |
-            - 생성된 MR은 예외 없이 사람 리뷰를 거쳐 머지, 반복 이슈 대응이 개별 구현에서 리뷰 검토로 축소
-            - FO/BO를 티켓 단위 병렬 잡으로 처리해 단일 잡 순차 처리로는 불가능하던 일괄 처리량 확보
-            - 팀 코드 패턴이 스킬로 고정되면서 리뷰에서 같은 지적이 반복되는 빈도 감소, 신규 팀원 온보딩 시간 단축
+            - 회의 음성을 외부로 보낼 수 없어 전사와 화자 분리는 사용자 Mac에서 실행, AI에는 텍스트만 전달. API 키 배포 없이 각자의 claude.ai 로그인으로 동작
+            - 결정사항과 액션아이템마다 발화 시각을 붙여 근거 발화를 바로 재생
+            - 참석자 수를 고정값으로 넘기면 엔진이 말 많은 사람을 둘로 쪼개는 원인을 찾아 상한값으로 변경, 실제 회의 10분 구간 기준 <b>화자 오류 24% → 3.4%</b>
+            - Whisper가 무음 구간에서 프롬프트 속 이름을 받아쓰는 환각은 프롬프트를 줄여 해소, 단어가 5초 이상 비는 말 구간은 프롬프트 없이 재전사
+        - subTitle: 성과
+          details: 사내 PM·기획 직군 수십 명이 사용, 1시간 회의의 회의록 작성이 약 1시간에서 <b>검토·수정 약 10분</b>으로 단축
 
     - role: 기아 인증 중고차
+      icon: car
       projects:
         - subTitle: 기술스택
           details: Next.js 13, TypeScript, React Query, Turborepo, Node.js, Express, Datadog RUM, Pinpoint, Hubble, Docker
@@ -169,6 +168,7 @@ experiences:
   title: 마이리얼트립 / 2021.03 - 2024.03
   info:
     - role: Staynet
+      icon: calendar-alt
       company: 2023.07 - 2023.10
       projects:
         - subTitle: 프로젝트 소개
@@ -182,6 +182,7 @@ experiences:
           details: 연동사 월 구독 비용 약 300만 원 절감, 상품 품질 개선으로 <b>전환율 5% 상승</b> (내부 A/B 테스트 기준)
 
     - role: 통합숙소
+      icon: bed
       company: 2022.11 - 2023.05
       projects:
         - subTitle: 프로젝트 소개
@@ -196,6 +197,7 @@ experiences:
           details: 숙소 상품 <b>GMV 월 7000만 원 증가</b>, 예약 전환율 3.2% 개선 (내부 BI 및 GA 퍼널 분석)
 
     - role: 마이리얼트립 디자인시스템
+      icon: palette
       company: 2022.08 - 2023.11
       projects:
         - subTitle: 프로젝트 소개
@@ -207,6 +209,7 @@ experiences:
             - 상호작용 컴포넌트 중첩 시 발생하던 validateDOMNesting 에러를 ContextAPI 제약으로 빌드 타임에 차단 ([해결 과정](https://www.zigae.com/react-nested-components/))
 
     - role: 렌터카 및 국내숙소 고도화
+      icon: recycle
       company: 2021.10 - 2022.07
       projects:
         - subTitle: 프로젝트 소개
@@ -217,6 +220,7 @@ experiences:
             - useEffect 남용으로 인한 무한 루프를 hooks 기반 단방향 데이터 플로우로 재구성, Suspense + ErrorBoundary 기반 에러 핸들링 구조 도입
 
     - role: TF / Frontend libs, DX Script
+      icon: wrench
       company: 2021.12 - 2022.10
       projects:
         - subTitle: 프로젝트 소개 및 기여
@@ -271,6 +275,7 @@ brandy:
   title: 브랜디 / 2019.12 - 2021.03
   info:
     - role: 커머스 플랫폼 프론트엔드 전환
+      icon: shopping-cart
       projects:
         - subTitle: 프로젝트 소개
           details: PHP/jQuery 기반 레거시 커머스 플랫폼을 React/Next.js로 전환하는 프로젝트에 참여. PG 결제 모듈 연동 담당 (Next.js 11, TypeScript, Redux, Docker, AWS ECS/ECR/Fargate)
