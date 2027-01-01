@@ -62,12 +62,20 @@ ignite:
         - subTitle: 주요 기여
           details: |
             - 프로젝트 리딩: 코드 리뷰, 기술 방향 설정, 스프린트 태스크 분배 및 일정 관리
+            - 딜러 가입·초대 IAM(초대 발송, 가입 요청, 등록 폼, 이메일 템플릿 6종)은 공수산정과 FE 티켓 설계부터 담당
             - Turborepo 기반 모노레포 구조 설계: 3개 브랜드 포탈이 공통 컴포넌트/훅/유틸을 공유하는 구조 구축
             - 디자인 토큰 시스템 구축: Figma 토큰을 CSS 변수로 자동 변환하는 파이프라인 구축, 3개 브랜드 간 UI 일관성 확보
             - i18n 운영 자동화: 번역 키 누락 감지 CI 구축, 새 키 추가 시 번역 시트 자동 업데이트로 배포 후 번역 누락 0건 유지
             - GDPR·CCPA 등 국가별 데이터 보호 규정에 맞춰 데이터 처리 정책을 프론트엔드 미들웨어로 구현
+            - 모바일 FO 테스트 케이스 274건 중 212건을 Playwright로 실행해 제품 결함 8건 확정
+        - subTitle: 인증·인가
+          details: |
+            - 어드민 로그인을 OAuth 2.1 + OIDC로 전환, refresh token 갱신과 invalid_grant 처리 구현
+            - 한 계정으로 여러 딜러사를 오가는 멀티딜러 전환 구현, 딜러사를 바꿀 때 토큰을 재발급하고 캐시를 정리
+            - 테넌트별 캐시·스토리지 격리, 임직원 어드민 권한 분리, 세션 타임아웃 갱신
         - subTitle: 성능 최적화
           details: |
+            - TypeScript 7 전환으로 전체 타입체크 55.8초 → 18.7초, ESLint 단일 파일 평균 11.8초 → 1.1초
             - CloudFront 캐시 전략 수립으로 정적 자원 응답 시간 210ms → 85ms로 개선
             - Home 페이지 초기 API 호출 지연 개선
               - useEffect로 이어진 Guard chain 순차 구조 탓에 ConsentGuard 완료까지 API 호출 지연 2.5~3s 발생
@@ -113,10 +121,11 @@ ignite:
             - 매일 07:00 SonarQube CRITICAL/BLOCKER 이슈를 수집해 티켓별 독립 MR 생성. JIRA label에 이슈 key를 저장해 별도 DB 없이 중복 처리 방지
             - 단일 잡 순차 처리로 GitLab 15분 타임아웃 초과. Dynamic Child Pipeline으로 티켓 단위 병렬 잡을 만들고, 일부가 실패해도 나머지는 완주하도록 격리
             - 역할을 나눈 Agent 3종(구현, 검증, 개선)과 팀 코드 패턴·리뷰 규칙을 담은 커스텀 스킬 7종으로 AI 산출물의 편차 축소
+            - Black Duck 검출 항목 자동 조치 파이프라인을 만든 뒤 공용 CLI bd-autofix로 분리해 기아 인증 중고차 프로젝트에도 적용
         - subTitle: 성과
           details: 생성된 MR은 예외 없이 사람 리뷰를 거쳐 머지, 반복 이슈 대응이 개별 구현에서 리뷰 검토로 축소
 
-    - role: 사내 FDE - 회의록 자동화 앱 Hermes (단독)
+    - role: 사내 FDE - 회의록 자동화 앱 Hermes 외 사내 도구
       icon: microphone
       projects:
         - subTitle: 프로젝트소개
@@ -129,6 +138,11 @@ ignite:
             - Whisper가 무음 구간에서 프롬프트 속 이름을 받아쓰는 환각은 프롬프트를 줄여 해소, 단어가 5초 이상 비는 말 구간은 프롬프트 없이 재전사
         - subTitle: 성과
           details: 사내 PM·기획 직군 수십 명이 사용, 1시간 회의의 회의록 작성이 약 1시간에서 <b>검토·수정 약 10분</b>으로 단축
+        - subTitle: 그 외 사내 도구
+          details: |
+            - Figma i18n Sync: Figma 텍스트와 Lokalise 번역을 동기화, 기획팀이 사용 중
+            - html2figma, Pencil to Figma: HTML과 Pencil 디자인을 Figma로 변환, 전사 공지와 가이드 배포
+            - Ariadne: 사용자 매뉴얼과 가이드 영상 제작 앱, 사내 가이드 세션 2회 진행
 
     - role: 기아 인증 중고차
       icon: car
